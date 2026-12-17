@@ -199,3 +199,22 @@ Rex: "I don't like fetch", add Marble and Panel "first", and BChat is "part of m
   trackers). Both repos are private, so the popups say the code is private while Rex builds it.
 - DevX is a short column section after Work: one line and a BChat link to bchatucla.com. Open: confirm the club line
   and whether to name Rex's role on BChat.
+
+## Redesign v7 (2026-12-17): Edition leads, plain look for recruiters
+
+Rex: Edition is the main project ("just had a ui overhaul so make sure to get the new one"), the site should look
+"way less ai generated", "especially colors", Animus and "any unimpressive things gone", video demo previews, and the
+major is now Mathematics of Computation.
+- Look: neutral paper and near-black ink, one grey, hairlines, no accent colour; Schibsted Grotesk with IBM Plex Mono for
+  small labels. Follows the system light or dark. The 3D bead name, three.js, the rainbow hobby badges, the popups and the
+  zooming demo notes are gone.
+- Order: name and one line (with a small "now" table), Edition, Other work, Experience, About, Contact.
+- Edition has a reel of three screen recordings (Today, Library, Study) in `public/media/`, autoplaying muted only while on
+  screen; tabs switch clips and fill as they play. They come from the app's `origin/master` on an iPad Pro 13" simulator with
+  the Debug seeds (`MARBLE_SEED=student,flashcards,...`, `MARBLE_NOW=2026-11-03T09:05`), recorded with agent-device, then
+  `ffmpeg transpose=2,crop=2640:1920:0:60,scale=1440` (the recording is portrait; the crop drops the status bar). Re-record
+  the same way after the next UI change.
+- Other work: Tooey, the dental front desk, Software Factory. Out: Animus, Panel, Bruin Desk, CatCart, and Marble (now Edition).
+  BChat moved to a line under Experience.
+- Open: the resume PDF still says Computer Science; StudioApp.ai role line and dates; the front desk's stack line is a guess
+  (Ollama, local LLMs, browser automation). The single-file artifact build does not inline the videos.
