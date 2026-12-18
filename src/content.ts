@@ -5,6 +5,9 @@ import frontdesk from './assets/frontdesk.jpg';
 import factoryWork from './assets/factory-work.jpg';
 import factoryPlanning from './assets/factory-planning.jpg';
 import factoryRoadmap from './assets/factory-roadmap.jpg';
+import logoStudio from './assets/logo-studioapp.png';
+import logoPhoton from './assets/logo-photon.png';
+import logoBchat from './assets/logo-bchat.png';
 
 const media = (f: string) => `${import.meta.env.BASE_URL}media/${f}`;
 
@@ -143,8 +146,52 @@ export const PROJECTS: Project[] = [
   },
 ];
 
-export const EXPERIENCE = [
-  { org: 'StudioApp.ai', role: 'Software engineering intern', when: 'Now' },
-  { org: 'Photon Commerce', role: 'Software engineering intern. Debugged an MCP connector before launch and cut steps from sign-up.', when: 'Summer 2026' },
-  { org: 'DevX at UCLA', role: 'Building BChat, a group chat for every UCLA class. In beta.', when: '2026', href: 'https://bchatucla.com' },
+/** Smaller things: a compact card each, no page of their own. */
+export const SMALL = [
+  {
+    title: 'ROB',
+    tag: 'LA Hacks 2026, 24 hours',
+    line: 'A robot game master for a table of friends, so nobody sits out to host. It counts the table with its camera, deals secret roles on its screen to whoever leans in alone, takes votes by voice and narrates Mafia. The model writes the lines; code decides the rules, counts and winners.',
+    stack: ['Python', 'OpenCV', 'Raspberry Pi', 'MCP', 'Claude API'],
+    link: { label: 'GitHub', href: 'https://github.com/rexchao1/ROB' },
+  },
+];
+
+export type Job = { org: string; logo: string; role: string; when: string; about?: string; href?: string };
+
+export const EXPERIENCE: Job[] = [
+  { org: 'StudioApp.ai', logo: logoStudio, role: 'Software engineering intern', when: 'Now' },
+  {
+    org: 'Photon Commerce',
+    logo: logoPhoton,
+    role: 'Software engineering intern',
+    when: 'Summer 2026',
+    about: 'Debugged an MCP connector before launch and cut steps from sign-up.',
+  },
+  {
+    org: 'DevX at UCLA',
+    logo: logoBchat,
+    role: 'Engineer on BChat',
+    when: '2026',
+    about: 'A student team building BChat: pick your classes and you land in one group chat per class with everyone in it. I built the server side of the class chats. iOS beta on TestFlight.',
+    href: 'https://bchatucla.com',
+  },
+];
+
+/** How I build, in a few lines. */
+export const WORKFLOW = [
+  { h: 'Several agents, three Macs', p: 'Claude Code and Codex run side by side on my MacBook and two Mac minis linked over Tailscale. While one agent builds, I plan the next thing with another.' },
+  { h: 'One set of rules', p: 'My skills and instructions live in one repo and sync to every machine and every agent, so they all write, test and commit the same way.' },
+  { h: 'Decide before code', p: 'Bigger builds start as a roadmap and a grilling session. For ROB the behavior was written as feature files first, and the tests came from them.' },
+  { h: 'Build overnight', p: 'Small, well-specified tasks go to my Software Factory queue and come back in the morning as pull requests to review.' },
+  { h: 'Check it for real', p: 'Prompts get evals, UI gets looked at in a real browser, and pull requests are watched through CI before they merge.' },
+];
+
+/** Off the clock. */
+export const LIFE = [
+  { h: 'Umpire', p: 'Played varsity baseball in Danville. Now I call balls and strikes for Little League.' },
+  { h: 'Tahoe', p: 'Skiing every winter weekend I can get.' },
+  { h: 'Pickleball', p: 'Competitive about it, for no reason.' },
+  { h: 'Korean BBQ', p: 'The answer to "where should we eat?"' },
+  { h: 'Rusty, Petey and Jasper', p: 'One dog, two cats, all of them in charge.' },
 ];

@@ -1,10 +1,11 @@
 /**
- * Home: who I am in large type on the left, staying put; the projects as cards on the right. A card opens its
- * project page, its picture growing into place (App).
+ * Home: who I am in large type on the left, staying put. On the right, the projects as raised cards (a card opens
+ * its project page, its picture growing into place: App), a smaller card for ROB, then experience with logos, how
+ * I work, and life off the clock.
  */
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { onNav, type Go } from './App';
-import { EMAIL, EXPERIENCE, GITHUB, LINKEDIN, PROJECTS, RESUME } from './content';
+import { EMAIL, EXPERIENCE, GITHUB, LIFE, LINKEDIN, PROJECTS, RESUME, SMALL, WORKFLOW } from './content';
 import { ShotView } from './Shot';
 
 const ext = { target: '_blank', rel: 'noreferrer' };
@@ -19,6 +20,17 @@ function Email() {
       </button>
     </span>
   );
+}
+
+/** The time in Los Angeles, to the minute. */
+function LaTime() {
+  const fmt = () => new Date().toLocaleTimeString('en-US', { timeZone: 'America/Los_Angeles', hour: 'numeric', minute: '2-digit' });
+  const [t, setT] = useState(fmt);
+  useEffect(() => {
+    const id = setInterval(() => setT(fmt()), 20_000);
+    return () => clearInterval(id);
+  }, []);
+  return <>{t.toLowerCase()}</>;
 }
 
 export function Home({ go }: { go: Go }) {
@@ -69,36 +81,73 @@ export function Home({ go }: { go: Go }) {
           ))}
         </ul>
 
-        <section className="more">
+        {SMALL.map((s) => (
+          <a key={s.title} className="card small" href={s.link.href} {...ext}>
+            <div className="small-head">
+              <h2>{s.title}</h2>
+              <span className="meta">{s.tag}</span>
+            </div>
+            <p>{s.line}</p>
+            <p className="meta">
+              {s.stack.join(', ')} · <span className="open">{s.link.label} ↗</span>
+            </p>
+          </a>
+        ))}
+
+        <section className="block">
           <h3>Experience</h3>
-          <ul className="list">
+          <ul className="jobs">
             {EXPERIENCE.map((e) => (
               <li key={e.org}>
-                <span>
-                  {e.href ? (
-                    <a href={e.href} {...ext}>
-                      {e.org}
-                    </a>
-                  ) : (
-                    e.org
-                  )}
-                  <em>{e.role}</em>
-                </span>
-                <time>{e.when}</time>
+                <img className="logo" src={e.logo} alt="" />
+                <div>
+                  <p className="job-head">
+                    <span>
+                      {e.href ? (
+                        <a href={e.href} {...ext}>
+                          {e.org}
+                        </a>
+                      ) : (
+                        e.org
+                      )}
+                      <em> · {e.role}</em>
+                    </span>
+                    <time>{e.when}</time>
+                  </p>
+                  {e.about && <p className="meta">{e.about}</p>}
+                </div>
               </li>
             ))}
           </ul>
         </section>
 
-        <section className="more">
-          <h3>Otherwise</h3>
-          <p>
-            From Danville, in the Bay Area. Varsity baseball, now a Little League umpire. Skiing at Tahoe, pickleball,
-            Korean BBQ, and Rusty the dog with Petey and Jasper the cats.
-          </p>
+        <section className="block">
+          <h3>How I work</h3>
+          <ul className="flow">
+            {WORKFLOW.map((w) => (
+              <li key={w.h}>
+                <h4>{w.h}</h4>
+                <p>{w.p}</p>
+              </li>
+            ))}
+          </ul>
         </section>
 
-        <footer>© 2026 Rex Chao</footer>
+        <section className="block">
+          <h3>Off the clock</h3>
+          <ul className="life">
+            {LIFE.map((l) => (
+              <li key={l.h}>
+                <h4>{l.h}</h4>
+                <p>{l.p}</p>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <footer>
+          It's <LaTime /> in Los Angeles. If you're reading this, say hi: <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
+        </footer>
       </main>
     </div>
   );
