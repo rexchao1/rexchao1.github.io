@@ -1,6 +1,5 @@
 import tooeySales from './assets/tooey-sales.jpg';
 import tooeyBacktest from './assets/tooey-backtest.jpg';
-import tooeyForecast from './assets/tooey.jpg';
 import frontdesk from './assets/frontdesk.jpg';
 import logoStudio from './assets/logo-studioapp.png';
 import logoPhoton from './assets/logo-photon.png';
@@ -45,25 +44,24 @@ export const PROJECTS: Project[] = [
       {
         h: 'The hard part is the tutor',
         p: [
-          'Getting a model to answer is easy. Getting it to give a hint instead of the answer, find the first wrong line in handwritten working, teach one small step at a time, and say "your notes don\'t cover that" instead of making something up is most of the work.',
-          'Students pick how it talks: Explain, Tutor (hints first), Tutor from scratch (one small step per message) or Quiz me. Edition never switches mode on its own.',
+          'Getting a model to answer is easy. Getting it to teach is the work: find the first wrong line in handwritten working, ask instead of tell when a student is stuck, stay short enough for an iPad pane, and say so when your notes don\'t cover something.',
         ],
       },
       {
-        h: 'No agent framework',
+        h: 'A harness built from scratch',
         p: [
-          'Each turn is one model call, and the iPad decides what goes with it: the lassoed ink as a picture with a few lines around it, the slide beside the note, or a search over the student\'s pages. Never a fixed packet.',
-          'Models quietly fix a student\'s math when they transcribe it, so working goes as a picture. Citations are checked on the device, and any source the model invents is dropped.',
+          'No agent framework. Each run is the iPad\'s own loop, one model step at a time: the server streams the model\'s text and tool calls back, and the device performs every tool itself.',
+          'Context is packed on the device for each message: the page, the course, what the tutor remembers about the student, pages found by search, and pictures of handwriting, since models quietly fix a student\'s math when they transcribe it.',
         ],
       },
       {
-        h: 'Scored before it ships',
+        h: 'An AI lab to measure it',
         p: [
-          'Every prompt change runs 24 synthetic cases twice on the cheapest model the app supports. A separate model grades each answer on correctness, staying in mode, citations, grounding and ignoring instructions hidden in notes.',
+          'A local workbench runs the production prompt and tool code against 36 scripted conversations, cross-course cases and imported real chats. AI judges, objective metrics and blind A/B votes score every change, and the same harness can run other providers\' models to separate what the model does from what the harness does.',
         ],
       },
     ],
-    stack: ['Swift', 'SwiftUI', 'PencilKit', 'SQLite', 'CloudKit', 'Cloudflare Workers', 'TypeScript', 'Claude API'],
+    stack: ['Swift', 'SwiftUI', 'PencilKit', 'SQLite', 'Cloudflare Workers', 'TypeScript', 'Supabase', 'PostHog', 'Claude API'],
     links: [
       { label: 'editionnotes.com', href: 'https://editionnotes.com' },
       { label: 'App Store', href: 'https://apps.apple.com/app/id6832768534' },
@@ -99,7 +97,6 @@ export const PROJECTS: Project[] = [
     shots: [
       { src: tooeySales, alt: 'Tooey sales overview with a month of sales, channels, what moved and busy hours' },
       { src: tooeyBacktest, alt: 'Tooey backtest: one dish\'s week of sales against the forecast, and how often it was within two' },
-      { src: tooeyForecast, alt: 'Tooey forecast screen listing tomorrow\'s predicted sales for each menu item' },
     ],
   },
   {
@@ -167,7 +164,7 @@ export const TOOLS = [
 /** How I build: three lines, each one claim with its evidence. */
 export const WORKFLOW = [
   'Parallel coding agents in isolated worktrees across a MacBook and two remote Mac minis. I own the specs, architecture and review.',
-  'Self-hosted CI on a Mac mini: about 700 tests on every push in a minute, and the full UI suite across four simulators in parallel.',
+  'Self-hosted CI on a Mac mini that tests only what each change can affect, plus a full run with every UI test across four simulators in parallel.',
   'Typed contracts shared by the Swift app and the TypeScript server, and LLM-judged evals on every prompt change.',
 ];
 
