@@ -1,10 +1,10 @@
 import { StrictMode } from 'react';
 import ReactDOM from 'react-dom/client';
-import { Page } from './Page';
+import { App } from './App';
 import './page.css';
 
 ReactDOM.createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <Page />
+    <App />
   </StrictMode>,
 );

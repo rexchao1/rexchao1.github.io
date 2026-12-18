@@ -237,3 +237,7 @@ mockups, scroll effects, pill buttons, giant headings or stat callouts. Avoid th
 - Not deployed yet: waiting on Rex's reaction.
 
 v9 follow-up (2026-12-17, from Rex): graduating fall 2028. Edition's copy is about the AI tutor (one call a turn, context picked on the iPad, prompt evals), not its screens; one looping clip, no Today/Library/Study tabs. The intro paragraph doesn't mention Edition, since its own entry says now building.
+
+## Redesign v10 (2026-12-17): big type, project cards, a page per project
+
+Rex wrote the intro paragraph himself (keep his wording) and asked for a much bigger name and text, project cards, and a dedicated page per project that opens into a split screen showing its UI. Home: name and intro large in a sticky left column, cards on the right. `/<id>`: shots on a grey panel on the left, write-up sticky on the right. The card's picture and title morph into the page via the View Transitions API (`App.tsx`); `scripts/routes.mjs` copies index.html into `dist/<id>/` so links work on GitHub Pages and Vercel. Tooey's extra screens are the console's e2e reference fixtures (made-up restaurants). Software Factory is Rex's fork of owainlewis/factory: credit only what he added.

@@ -4,9 +4,9 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "vite build && node scripts/routes.mjs",
     "build:artifact": "vite build --mode artifact && node scripts/artifact.mjs",
-    "check": "tsc --noEmit -p . && vite build"
+    "check": "tsc --noEmit -p . && vite build && node scripts/routes.mjs"
   },
   "dependencies": {
     "react": "^19.3.0",
