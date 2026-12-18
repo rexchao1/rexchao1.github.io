@@ -1,5 +1,6 @@
 import editionTutor from './assets/edition-tutor.jpg';
 import editionPractice from './assets/edition-practice.jpg';
+import editionLab from './assets/edition-lab.jpg';
 import tooeyAgent from './assets/tooey-agent.jpg';
 import tooeySales from './assets/tooey-sales.jpg';
 import frontdesk from './assets/frontdesk.jpg';
@@ -10,6 +11,8 @@ import toolCodex from './assets/tool-codex.png';
 import toolClaude from './assets/tool-claude.png';
 import toolAntigravity from './assets/tool-antigravity.png';
 import toolT3 from './assets/tool-t3code.png';
+
+const media = (f: string) => `${import.meta.env.BASE_URL}media/${f}`;
 
 export const EMAIL = 'rexchao1@gmail.com';
 export const RESUME = `${import.meta.env.BASE_URL}Rex_Chao.pdf`;
@@ -67,8 +70,10 @@ export const PROJECTS: Project[] = [
       { label: 'App Store', href: 'https://apps.apple.com/app/id6832768534' },
     ],
     shots: [
+      { src: media('edition-today.mp4'), poster: media('edition-today.jpg'), video: true, alt: 'Screen recording of Edition\'s Today screen on iPad' },
       { src: editionTutor, alt: 'Edition\'s tutor answering where crossing over happens, stepping through a diagram it drew beside the chat' },
       { src: editionPractice, alt: 'An Edition practice question marked by the AI, citing the student\'s own lecture notes' },
+      { src: editionLab, alt: 'Edition\'s AI lab inspecting one tutor turn: every instruction module the model reads, in order, with no model called' },
     ],
   },
   {
