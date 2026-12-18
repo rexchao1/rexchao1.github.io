@@ -5,7 +5,8 @@
  */
 import { useEffect, useState } from 'react';
 import { onNav, type Go } from './App';
-import { EMAIL, EXPERIENCE, GITHUB, LIFE, LINKEDIN, PROJECTS, RESUME, SMALL, TOOLS, WORKFLOW } from './content';
+import { EMAIL, EXPERIENCE, GITHUB, LIFE, LINKEDIN, NOTES, PROJECTS, RESUME, SMALL, TOOLS, WORKFLOW } from './content';
+import { GitHubCard } from './GitHubCard';
 import { ShotView } from './Shot';
 import { Stack } from './Stack';
 
@@ -99,6 +100,8 @@ export function Home({ go }: { go: Go }) {
           </a>
         ))}
 
+        <GitHubCard />
+
         <section className="block">
           <h3>Experience</h3>
           <ul className="jobs">
@@ -140,6 +143,19 @@ export function Home({ go }: { go: Go }) {
               <li key={w}>{w}</li>
             ))}
           </ul>
+        </section>
+
+        <section className="block">
+          <h3>On my mind</h3>
+          {NOTES.map((n) => (
+            <article key={n.h} className="note">
+              <p className="meta">{n.when}</p>
+              <h4>{n.h}</h4>
+              {n.p.map((x) => (
+                <p key={x}>{x}</p>
+              ))}
+            </article>
+          ))}
         </section>
 
         <section className="block">

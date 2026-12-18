@@ -2,9 +2,6 @@ import tooeySales from './assets/tooey-sales.jpg';
 import tooeyBacktest from './assets/tooey-backtest.jpg';
 import tooeyForecast from './assets/tooey.jpg';
 import frontdesk from './assets/frontdesk.jpg';
-import factoryWork from './assets/factory-work.jpg';
-import factoryPlanning from './assets/factory-planning.jpg';
-import factoryRoadmap from './assets/factory-roadmap.jpg';
 import logoStudio from './assets/logo-studioapp.png';
 import logoPhoton from './assets/logo-photon.png';
 import logoBchat from './assets/logo-bchat.png';
@@ -42,7 +39,7 @@ export const PROJECTS: Project[] = [
     id: 'edition',
     title: 'Edition',
     role: 'Founder',
-    when: 'Now building',
+    when: 'Live on the App Store',
     line: 'An iPad app for college with an AI tutor that reads your own notes, handwriting included.',
     sections: [
       {
@@ -125,29 +122,6 @@ export const PROJECTS: Project[] = [
     note: 'Private: built for a real office. The screen shows test data.',
     shots: [{ src: frontdesk, alt: 'Insurance eligibility screen with coverage, annual maximum, deductible and procedure codes, on test data' }],
   },
-  {
-    id: 'factory',
-    title: 'Software Factory',
-    role: 'Dev tooling',
-    when: '2026',
-    line: 'How I build with coding agents: plan with them by day, let a queue build small tasks overnight.',
-    sections: [
-      {
-        h: 'What I added',
-        p: [
-          'It\'s my fork of an open-source agent queue that builds each task in its own git worktree and returns a pull request.',
-          'I added the planning layer: an idea becomes a roadmap, each checkpoint gets a draft, a critic pass and a revision, and nothing becomes a task until I review it. I also added the Work board, per-stage models and effort, and cost tracking for every attempt.',
-        ],
-      },
-    ],
-    stack: ['Go', 'TypeScript', 'Docker'],
-    links: [{ label: 'GitHub', href: 'https://github.com/rexchao1/not-so-simple-software-factory' }],
-    shots: [
-      { src: factoryRoadmap, alt: 'Factory roadmap for a phone app, split into checkpoints and small built tasks' },
-      { src: factoryPlanning, alt: 'Factory planning screen with a plan in its critique round' },
-      { src: factoryWork, alt: 'Factory work board with queued, running, needs attention and done columns' },
-    ],
-  },
 ];
 
 /** Smaller things: a compact card each, no page of their own. */
@@ -195,6 +169,18 @@ export const WORKFLOW = [
   'Parallel coding agents in isolated worktrees across a MacBook and two remote Mac minis. I own the specs, architecture and review.',
   'Self-hosted CI on a Mac mini: about 700 tests on every push in a minute, and the full UI suite across four simulators in parallel.',
   'Typed contracts shared by the Swift app and the TypeScript server, and LLM-judged evals on every prompt change.',
+];
+
+/** Things I'm thinking about right now, newest first, in my own words. */
+export const NOTES = [
+  {
+    when: 'December 2026',
+    h: 'Hill climbing a tutor',
+    p: [
+      'The hardest part of Edition was making the tutor sound human. It has to drive the interface, call its tools, pull the right context from your notes, stay conversational, and keep every answer short enough for an iPad. Fix one and another breaks.',
+      'So I read up and built a small AI lab: custom evals for each of those, and a loop that hill-climbs the prompts against them, keeping a change only when the scores go up.',
+    ],
+  },
 ];
 
 /** Off the clock. */
