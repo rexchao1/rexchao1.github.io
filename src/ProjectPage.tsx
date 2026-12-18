@@ -6,6 +6,7 @@ import { useEffect } from 'react';
 import { onNav, type Go } from './App';
 import { PROJECTS, type Project } from './content';
 import { ShotView } from './Shot';
+import { Stack } from './Stack';
 
 export function ProjectPage({ project: p, go }: { project: Project; go: Go }) {
   const next = PROJECTS[(PROJECTS.indexOf(p) + 1) % PROJECTS.length];
@@ -45,10 +46,11 @@ export function ProjectPage({ project: p, go }: { project: Project; go: Go }) {
           </section>
         ))}
 
-        <p className="meta">
-          {p.stack.join(', ')}.
-          {p.note && ` ${p.note}`}
-        </p>
+        <section>
+          <h2>Built with</h2>
+          <Stack items={p.stack} />
+        </section>
+        {p.note && <p className="meta">{p.note}</p>}
         {p.links.length > 0 && (
           <p className="links">
             {p.links.map((l) => (

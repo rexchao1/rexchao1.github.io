@@ -5,8 +5,9 @@
  */
 import { useEffect, useState } from 'react';
 import { onNav, type Go } from './App';
-import { EMAIL, EXPERIENCE, GITHUB, LIFE, LINKEDIN, PROJECTS, RESUME, SMALL, WORKFLOW } from './content';
+import { EMAIL, EXPERIENCE, GITHUB, LIFE, LINKEDIN, PROJECTS, RESUME, SMALL, TOOLS, WORKFLOW } from './content';
 import { ShotView } from './Shot';
+import { Stack } from './Stack';
 
 const ext = { target: '_blank', rel: 'noreferrer' };
 
@@ -72,9 +73,12 @@ export function Home({ go }: { go: Go }) {
                     {p.role} · {p.when}
                   </span>
                   <p>{p.line}</p>
-                  <span className="open" aria-hidden>
-                    Open →
-                  </span>
+                  <div className="card-foot">
+                    <Stack items={p.stack} compact />
+                    <span className="open" aria-hidden>
+                      Open →
+                    </span>
+                  </div>
                 </div>
               </a>
             </li>
@@ -88,9 +92,10 @@ export function Home({ go }: { go: Go }) {
               <span className="meta">{s.tag}</span>
             </div>
             <p>{s.line}</p>
-            <p className="meta">
-              {s.stack.join(', ')} · <span className="open">{s.link.label} ↗</span>
-            </p>
+            <div className="card-foot">
+              <Stack items={s.stack} compact />
+              <span className="open">{s.link.label} ↗</span>
+            </div>
           </a>
         ))}
 
@@ -123,6 +128,27 @@ export function Home({ go }: { go: Go }) {
 
         <section className="block">
           <h3>How I work</h3>
+          <div className="tools">
+            <div className="tool home-tool">
+              <img src={TOOLS.home.icon} alt="" />
+              <div>
+                <h4>{TOOLS.home.name}</h4>
+                <p>{TOOLS.home.note}</p>
+              </div>
+            </div>
+            <ol className="ranked">
+              {TOOLS.ranked.map((t, i) => (
+                <li key={t.name} className="tool">
+                  <span className="rank">#{i + 1}</span>
+                  <img src={t.icon} alt="" />
+                  <div>
+                    <h4>{t.name}</h4>
+                    <p>{t.note}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </div>
           <ul className="flow">
             {WORKFLOW.map((w) => (
               <li key={w.h}>

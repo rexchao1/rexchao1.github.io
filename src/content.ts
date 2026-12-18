@@ -8,6 +8,10 @@ import factoryRoadmap from './assets/factory-roadmap.jpg';
 import logoStudio from './assets/logo-studioapp.png';
 import logoPhoton from './assets/logo-photon.png';
 import logoBchat from './assets/logo-bchat.png';
+import toolCodex from './assets/tool-codex.png';
+import toolClaude from './assets/tool-claude.png';
+import toolAntigravity from './assets/tool-antigravity.png';
+import toolT3 from './assets/tool-t3code.png';
 
 const media = (f: string) => `${import.meta.env.BASE_URL}media/${f}`;
 
@@ -62,7 +66,7 @@ export const PROJECTS: Project[] = [
         ],
       },
     ],
-    stack: ['Swift', 'SwiftUI', 'PencilKit', 'SQLite', 'TypeScript', 'Claude API'],
+    stack: ['Swift', 'SwiftUI', 'PencilKit', 'SQLite', 'CloudKit', 'Cloudflare Workers', 'TypeScript', 'Claude API'],
     links: [
       { label: 'editionnotes.com', href: 'https://editionnotes.com' },
       { label: 'App Store', href: 'https://apps.apple.com/app/id6832768534' },
@@ -89,10 +93,10 @@ export const PROJECTS: Project[] = [
       },
       {
         h: 'The rest of the stack',
-        p: ['I built the backend, the cloud setup and the screen the kitchen reads from: FastAPI, Postgres, and a prep list that prints.'],
+        p: ['I built the backend, the server setup and the screen the kitchen reads from, down to a prep list that prints.'],
       },
     ],
-    stack: ['Python', 'FastAPI', 'Postgres'],
+    stack: ['Python', 'FastAPI', 'PostgreSQL', 'LightGBM', 'React', 'TypeScript', 'Tailwind CSS', 'Square', 'Resend', 'Caddy'],
     links: [{ label: 'Website', href: 'https://tooey-website.vercel.app' }],
     note: 'Screens show a made-up restaurant.',
     shots: [
@@ -116,7 +120,7 @@ export const PROJECTS: Project[] = [
         ],
       },
     ],
-    stack: ['Ollama', 'Local LLMs', 'Browser automation'],
+    stack: ['Ollama', 'Qwen', 'Browser automation'],
     links: [],
     note: 'Private: built for a real office. The screen shows test data.',
     shots: [{ src: frontdesk, alt: 'Insurance eligibility screen with coverage, annual maximum, deductible and procedure codes, on test data' }],
@@ -178,13 +182,42 @@ export const EXPERIENCE: Job[] = [
   },
 ];
 
-/** How I build, in a few lines. */
+/** The agents I build with, best first, and the app they all run in. */
+export const TOOLS = {
+  ranked: [
+    { name: 'Codex', icon: toolCodex, note: 'Most of my code. Long, careful changes.' },
+    { name: 'Claude Code', icon: toolClaude, note: 'Planning, reviews and UI.' },
+    { name: 'Antigravity', icon: toolAntigravity, note: 'A second opinion, and quick experiments.' },
+  ],
+  home: { name: 'T3 Code', icon: toolT3, note: 'Where they all run: every agent, terminal and machine in one window.' },
+};
+
+/** How I build. */
 export const WORKFLOW = [
-  { h: 'Several agents, three Macs', p: 'Claude Code and Codex run side by side on my MacBook and two Mac minis linked over Tailscale. While one agent builds, I plan the next thing with another.' },
-  { h: 'One set of rules', p: 'My skills and instructions live in one repo and sync to every machine and every agent, so they all write, test and commit the same way.' },
-  { h: 'Decide before code', p: 'Bigger builds start as a roadmap and a grilling session. For ROB the behavior was written as feature files first, and the tests came from them.' },
-  { h: 'Build overnight', p: 'Small, well-specified tasks go to my Software Factory queue and come back in the morning as pull requests to review.' },
-  { h: 'Check it for real', p: 'Prompts get evals, UI gets looked at in a real browser, and pull requests are watched through CI before they merge.' },
+  {
+    h: 'Agents in parallel, I own the decisions',
+    p: 'I run several coding agents at once, each in its own git worktree, and spend my time on what they can\'t: scope, architecture, acceptance criteria and review. Nothing merges without passing checks and a read from me.',
+  },
+  {
+    h: 'A remote Mac mini fleet',
+    p: 'A MacBook Pro and two Mac minis on a Tailscale mesh. Long agent sessions, simulators and builds run remotely, so the laptop stays free and work keeps going when it\'s closed.',
+  },
+  {
+    h: 'Self-hosted CI on a Mac mini',
+    p: 'GitHub Actions on my own runners instead of metered macOS ones. A fast lane checks every push in about a minute warm: roughly 700 Swift and server tests, structure rules and migration checks. A full lane runs every UI test on four simulator clones in parallel, a Release build, a dependency audit and a secrets scan.',
+  },
+  {
+    h: 'Contracts between app and server',
+    p: 'One set of JSON fixtures defines the API, and both the Swift and TypeScript test suites read it, so the iPad app and the Cloudflare Worker can\'t drift apart without CI failing.',
+  },
+  {
+    h: 'Evals, not vibes',
+    p: 'Prompt changes are scored against a fixed rubric by an LLM judge before they ship, on the weakest model the product supports, with repeats to measure noise.',
+  },
+  {
+    h: 'Config as code',
+    p: 'My agent skills and global instructions are versioned in one repo and synced to every machine and every agent, so they plan, test and commit the same way everywhere.',
+  },
 ];
 
 /** Off the clock. */
