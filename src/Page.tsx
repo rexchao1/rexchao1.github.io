@@ -1,10 +1,10 @@
 /**
- * One readable page for recruiters: who I am, Edition (with a video reel of the app), a few other
- * projects, where I've worked, a short about, and how to reach me.
+ * One page for recruiters. The top is Edition's sky: my name, one line, and the app playing on an iPad that
+ * lays flat as you scroll. Then Edition's details, other work, experience, and a dark close with about and contact.
  */
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { EMAIL, EXPERIENCE, GITHUB, LINKEDIN, RESUME } from './content';
-import { Edition, Projects } from './Work';
+import { Edition, Projects, Reel } from './Work';
 
 function CopyEmail() {
   const [copied, setCopied] = useState(false);
@@ -19,33 +19,27 @@ function CopyEmail() {
   );
 }
 
-const Links = () => (
-  <ul className="links">
-    <li>
-      <a href={`mailto:${EMAIL}`}>Email</a>
-    </li>
-    <li>
-      <a href={LINKEDIN} target="_blank" rel="noreferrer">
-        LinkedIn
-      </a>
-    </li>
-    <li>
-      <a href={GITHUB} target="_blank" rel="noreferrer">
-        GitHub
-      </a>
-    </li>
-    <li>
-      <a href={RESUME} target="_blank" rel="noreferrer">
-        Resume
-      </a>
-    </li>
-  </ul>
-);
+const ext = { target: '_blank', rel: 'noreferrer' };
+
+/** True once the sky has scrolled up under the header, so the header can turn white. */
+function usePastSky() {
+  const [past, setPast] = useState(false);
+  useEffect(() => {
+    const sky = document.querySelector('.stage');
+    if (!sky) return;
+    const io = new IntersectionObserver(([e]) => setPast(!e.isIntersecting), { rootMargin: '-60px 0px 0px 0px', threshold: 0 });
+    const edge = sky.querySelector('.sky-end');
+    if (edge) io.observe(edge);
+    return () => io.disconnect();
+  }, []);
+  return past;
+}
 
 export function Page() {
+  const past = usePastSky();
   return (
     <>
-      <header className="bar">
+      <header className={past ? 'bar past' : 'bar'}>
         <div className="inner">
           <a href="#top" className="me">
             Rex Chao
@@ -53,8 +47,8 @@ export function Page() {
           <nav aria-label="Sections">
             <a href="#work">Work</a>
             <a href="#experience">Experience</a>
-            <a href="#about">About</a>
-            <a href={RESUME} target="_blank" rel="noreferrer">
+            <a href="#contact">Contact</a>
+            <a href={RESUME} {...ext}>
               Resume
             </a>
           </nav>
@@ -62,49 +56,43 @@ export function Page() {
       </header>
 
       <main id="top">
-        <section className="hero wrap">
-          <h1>Rex Chao</h1>
-          <div className="intro">
-            <div>
-              <p className="lead">
-                I study Mathematics of Computation at UCLA and build <a href="#work">Edition</a>, an iPad app that helps
-                college students keep up with their classes.
+        <section className="stage" aria-label="Intro">
+          <div className="wrap hero">
+            <h1>Rex Chao</h1>
+            <div className="intro">
+              <p>
+                I study Mathematics of Computation at UCLA and build Edition, an iPad app that keeps college students
+                on top of their classes. It's on the App Store.
               </p>
-              <Links />
+              <div className="go">
+                <a className="btn solid" href={RESUME} {...ext}>
+                  Resume
+                </a>
+                <a className="btn" href={LINKEDIN} {...ext}>
+                  LinkedIn
+                </a>
+                <a className="btn" href={GITHUB} {...ext}>
+                  GitHub
+                </a>
+              </div>
             </div>
-            <dl className="now">
-              <div>
-                <dt>Building</dt>
-                <dd>Edition, on the App Store</dd>
-              </div>
-              <div>
-                <dt>Interning</dt>
-                <dd>StudioApp.ai</dd>
-              </div>
-              <div>
-                <dt>School</dt>
-                <dd>UCLA, B.S. expected 2029</dd>
-              </div>
-              <div>
-                <dt>Based in</dt>
-                <dd>Los Angeles</dd>
-              </div>
-            </dl>
           </div>
+          <Reel />
+          <span className="sky-end" aria-hidden="true" />
         </section>
 
         <section id="work" className="wrap" aria-label="Work">
           <Edition />
-          <h2 className="label">Other work</h2>
+          <h2 className="head">Other work</h2>
           <Projects />
         </section>
 
         <section id="experience" className="wrap">
-          <h2 className="label">Experience</h2>
+          <h2 className="head">Experience</h2>
           <ul className="rows">
             {EXPERIENCE.map((e) => (
               <li key={e.org}>
-                <span className="org">{e.href ? <a href={e.href} target="_blank" rel="noreferrer">{e.org}</a> : e.org}</span>
+                <span className="org">{e.href ? <a href={e.href} {...ext}>{e.org}</a> : e.org}</span>
                 <span className="role">{e.role}</span>
                 <span className="when">{e.when}</span>
               </li>
@@ -112,30 +100,41 @@ export function Page() {
           </ul>
         </section>
 
-        <section id="about" className="wrap">
-          <h2 className="label">About</h2>
-          <div className="prose">
-            <p>
-              I grew up in Danville, in the Bay Area, and moved to LA for school. I like building software for people I can
-              actually talk to: students in my classes, a restaurant down the street, the dental office that answers my calls.
+        <section id="contact" className="close">
+          <div className="wrap">
+            <div className="about">
+              <h2 className="head">About</h2>
+              <div className="prose">
+                <p>
+                  I grew up in Danville, in the Bay Area, and moved to LA for school. I like building software for people I
+                  can actually talk to: students in my classes, a restaurant down the street, the dental office that answers
+                  my calls.
+                </p>
+                <p>
+                  I played baseball through varsity and now umpire Little League. Otherwise I'm skiing at Tahoe, playing
+                  pickleball, out for Korean BBQ, or home with Rusty the dog and Petey and Jasper the cats.
+                </p>
+              </div>
+            </div>
+            <p className="say">Say hi.</p>
+            <p className="mail">
+              <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
+              <CopyEmail />
             </p>
-            <p>
-              I played baseball through varsity and now umpire Little League. Otherwise I'm skiing at Tahoe, playing pickleball,
-              out for Korean BBQ, or home with Rusty the dog and Petey and Jasper the cats.
+            <p className="go">
+              <a className="btn" href={LINKEDIN} {...ext}>
+                LinkedIn
+              </a>
+              <a className="btn" href={GITHUB} {...ext}>
+                GitHub
+              </a>
+              <a className="btn" href={RESUME} {...ext}>
+                Resume
+              </a>
             </p>
+            <footer>© 2026 Rex Chao</footer>
           </div>
         </section>
-
-        <section id="contact" className="wrap contact">
-          <h2 className="label">Contact</h2>
-          <p className="mail">
-            <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
-            <CopyEmail />
-          </p>
-          <Links />
-        </section>
-
-        <footer className="wrap">© 2026 Rex Chao</footer>
       </main>
     </>
   );

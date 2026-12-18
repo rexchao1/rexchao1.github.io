@@ -218,3 +218,13 @@ major is now Mathematics of Computation.
   BChat moved to a line under Experience.
 - Open: the resume PDF still says Computer Science; StudioApp.ai role line and dates; the front desk's stack line is a guess
   (Ollama, local LLMs, browser automation). The single-file artifact build does not inline the videos.
+
+## Redesign v8 (2026-12-17): Edition's colours, product first
+Rex rated v7 a 5/10 (old site 4/10). v7 had drifted back into what design/vibe.md rejects: mono eyebrow labels,
+text-heavy cards, a grey template look, and the Edition video below the fold.
+- Top of the page is Edition's sky blue (`--sky`) with the name, one line, Resume/LinkedIn/GitHub buttons, and the
+  iPad reel starting in the first screen. The iPad tilts back and lays flat as it scrolls up (`useTilt`, off for reduced motion).
+- Header is sky-coloured over the hero and turns white once the sky scrolls under it.
+- Edition details follow in white; other work is one wide row per project, each led by one big number (`stat`).
+- Mono font and eyebrow labels are gone; sections use big headings. About and contact close on Edition's navy.
+- Not deployed yet: waiting on Rex's reaction.

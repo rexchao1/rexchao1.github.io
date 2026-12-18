@@ -42,6 +42,8 @@ export type Project = {
   stack: string[];
   img: string;
   alt: string;
+  /** The one number a recruiter should remember, shown big. */
+  stat: { n: string; l: string };
   link?: { label: string; href: string };
   note?: string;
 };
@@ -54,10 +56,11 @@ export const PROJECTS: Project[] = [
     when: '2026 to now',
     line: 'Tells a restaurant how much of each dish to prep tomorrow, from its own sales.',
     points: [
-      'Benchmarked three forecasting models on a held-out year of sales. Gradient boosting won, 10% better than a same-weekday baseline.',
+      'Benchmarked three forecasting models on a held-out year of sales. Gradient boosting won.',
       'Built the stack: FastAPI, Postgres, the cloud setup and the kitchen\'s screen.',
     ],
     stack: ['Python', 'FastAPI', 'Postgres'],
+    stat: { n: '10%', l: 'more accurate than a same-weekday baseline' },
     img: tooey,
     alt: 'Tooey forecast screen listing tomorrow\'s predicted sales for each menu item',
     link: { label: 'Website', href: 'https://tooey-website.vercel.app' },
@@ -69,10 +72,11 @@ export const PROJECTS: Project[] = [
     when: '2026 to now',
     line: 'A local AI agent that does a dental office\'s insurance checks and drafts its letters.',
     points: [
-      'Works 10 insurance portals a day and drafts about 20 patient letters a week. Staff approve everything before it goes out.',
+      'Also drafts about 20 patient letters a week. Staff approve everything before it goes out.',
       'Runs models locally through Ollama, so patient data never leaves the office.',
     ],
     stack: ['Ollama', 'Local LLMs', 'Browser automation'],
+    stat: { n: '10', l: 'insurance portals checked every day' },
     img: frontdesk,
     alt: 'Insurance eligibility screen with coverage, annual maximum, deductible and procedure codes, on test data',
     note: 'Private: built for a real office. Screen shows test data.',
@@ -88,6 +92,7 @@ export const PROJECTS: Project[] = [
       'A local server builds each task in its own worktree and returns a pull request, with a web console for all of it.',
     ],
     stack: ['Go', 'TypeScript', 'Docker'],
+    stat: { n: '1 task, 1 PR', l: 'each built overnight in its own worktree' },
     img: factoryWork,
     alt: 'Factory work board with queued, running, needs attention and done columns',
     link: { label: 'GitHub', href: 'https://github.com/rexchao1/not-so-simple-software-factory' },
