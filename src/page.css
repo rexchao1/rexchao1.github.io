@@ -1,132 +1,55 @@
-/* The page borrows Edition's own colours: its morning sky at the top, its navy ink for text, and a navy close.
-   White in between so the work reads cleanly. Follows the system's light or dark. */
+/* A personal page in plain ink on white: one text size for almost everything, a grey for secondary lines, and
+   the work shown large. No accent colour, no bands, no big headings. Follows the system's light or dark. */
 :root{
-  --bg:#ffffff;--fg:#14213d;--dim:#5d667a;--line:#e4e7ee;--well:#f3f5f9;
-  --sky:#a9dcf7;--sky-ink:#14213d;
-  --night:#14213d;--night-fg:#f2f5fa;--night-dim:#a5b0c6;--night-line:#2b3a5c;
+  --bg:#fff;--fg:#111;--dim:#777;--line:#e8e8e8;--well:#f4f4f4;
   --sans:'Schibsted Grotesk',system-ui,-apple-system,sans-serif;
-  --w:1180px;--gut:clamp(20px,4vw,44px);
   color-scheme:light;
 }
-@media (prefers-color-scheme:dark){:root{
-  --bg:#0d1119;--fg:#eef1f7;--dim:#98a2b6;--line:#232a38;--well:#161c28;
-  --sky:#16294a;--sky-ink:#eef1f7;
-  --night:#070a10;--night-line:#1c2433;
-  color-scheme:dark}}
+@media (prefers-color-scheme:dark){:root{--bg:#111;--fg:#ededed;--dim:#8a8a8a;--line:#262626;--well:#1a1a1a;color-scheme:dark}}
 
-html{scroll-behavior:smooth;scroll-padding-top:64px}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
-main{overflow-x:clip}
-a{color:inherit;text-decoration:underline;text-decoration-color:color-mix(in srgb,currentColor 35%,transparent);text-decoration-thickness:1px;text-underline-offset:3px;transition:text-decoration-color .15s}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:underline;text-decoration-color:var(--line);text-decoration-thickness:1px;text-underline-offset:3px;transition:text-decoration-color .15s}
 a:hover{text-decoration-color:currentColor}
-:focus-visible{outline:2px solid currentColor;outline-offset:3px;border-radius:4px}
+:focus-visible{outline:2px solid var(--fg);outline-offset:3px;border-radius:2px}
 p{margin:0}
-.wrap{box-sizing:border-box;max-width:var(--w);margin-inline:auto;padding-inline:var(--gut)}
+h1,h2,h3{margin:0;font-size:inherit;font-weight:600}
 
-.go{display:flex;flex-wrap:wrap;gap:10px}
-.btn{display:inline-flex;align-items:center;height:42px;padding:0 20px;border-radius:999px;border:1.5px solid currentColor;font-weight:600;font-size:15px;text-decoration:none;transition:transform .15s,background .15s,color .15s}
-.btn:hover{transform:translateY(-1px)}
-.btn.solid{background:var(--fg);border-color:var(--fg);color:var(--bg)}
+.page{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:clamp(40px,6vw,96px);max-width:1440px;margin:0 auto;padding:clamp(28px,5vw,64px) clamp(20px,4vw,56px)}
 
-/* Header: sits on the sky, frosts once you scroll past. */
-.bar{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--sky) 82%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:var(--sky-ink)}
-.bar{transition:background .25s,color .25s,box-shadow .25s}
-.bar.past{background:color-mix(in srgb,var(--bg) 86%,transparent);color:var(--fg);box-shadow:0 1px 0 var(--line)}
-.bar .inner{box-sizing:border-box;max-width:var(--w);margin:0 auto;padding-inline:var(--gut);height:60px;display:flex;align-items:center;justify-content:space-between}
-.me{font-weight:700;font-size:18px;letter-spacing:-.01em;text-decoration:none}
-nav{display:flex;gap:clamp(14px,3vw,30px);font-size:15px;font-weight:500}
-nav a{text-decoration:none;opacity:.72}
-nav a:hover{opacity:1}
-@media (max-width:560px){nav a[href="#experience"]{display:none}}
+/* Left column: stays put while the work scrolls. */
+.me{position:sticky;top:clamp(28px,5vw,64px);align-self:start;display:flex;flex-direction:column;gap:14px;max-height:calc(100vh - 2 * clamp(28px,5vw,64px));overflow:auto}
+.me h1{font-size:15px}
+.me h3{margin-top:22px;color:var(--dim);font-weight:400}
+.list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.list li{display:flex;justify-content:space-between;gap:16px}
+.list span{display:flex;flex-direction:column}
+.list em{font-style:normal;color:var(--dim)}
+.list time{color:var(--dim);white-space:nowrap;font-variant-numeric:tabular-nums}
+.links{display:flex;gap:18px}
+.copy{all:unset;cursor:pointer;color:var(--dim)}
+.copy:hover{color:var(--fg)}
 
-/* Stage: Edition's sky behind the name and the top of the iPad. */
-.stage{position:relative;color:var(--sky-ink);isolation:isolate}
-.stage::before{content:"";position:absolute;z-index:-1;inset:0 0 auto;height:calc(100% - clamp(170px,24vw,330px));background:var(--sky)}
-.hero{padding-top:clamp(36px,7vh,80px);display:grid;grid-template-columns:auto minmax(0,26rem);gap:24px 56px;align-items:end}
-h1{margin:0;font-size:clamp(60px,10.5vw,148px);font-weight:700;letter-spacing:-.05em;line-height:.9}
-.intro p{font-size:clamp(18px,1.6vw,21px);line-height:1.45;font-weight:500}
-.intro .go{margin-top:20px}
-.stage .btn.solid{background:var(--sky-ink);border-color:var(--sky-ink);color:var(--sky)}
-@media (max-width:860px){.hero{grid-template-columns:1fr}}
+/* Right column: the work. */
+.work{display:flex;flex-direction:column;gap:clamp(72px,9vw,120px);min-width:0}
+.media{position:relative;border-radius:8px;overflow:hidden;background:var(--well);border:1px solid var(--line)}
+.media img,.media video{display:block;width:100%;height:auto}
+.media.video video{aspect-ratio:1440/1048;object-fit:cover}
+.media img{aspect-ratio:16/10;object-fit:cover;object-position:top left}
+.bar-progress{position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--fg);opacity:.55;transform-origin:left;transition:transform .25s linear}
 
-.reel{margin-top:clamp(24px,4vh,48px)}
-.stand{position:relative;box-sizing:border-box;max-width:calc(var(--w) + 80px);margin-inline:auto;padding-inline:var(--gut);perspective:1800px}
-.device{--t:0;position:relative;border-radius:clamp(16px,2.2vw,30px);background:#0b0f18;padding:clamp(8px,1.1vw,14px);
-  box-shadow:0 40px 70px -45px rgba(10,20,50,.6);
-  transform-origin:50% 30%;transform:rotateX(calc(var(--t) * 24deg)) scale(calc(1 - var(--t) * .14));will-change:transform}
-.device video{display:block;width:100%;aspect-ratio:1440/1048;object-fit:cover;border-radius:clamp(9px,1.2vw,17px);background:#1a2030}
-.pp{all:unset;position:absolute;right:clamp(20px,2.4vw,30px);bottom:clamp(20px,2.4vw,30px);width:38px;height:38px;display:grid;place-items:center;border-radius:50%;cursor:pointer;background:rgba(15,20,35,.6);color:#fff;opacity:0;transition:opacity .2s}
-.device:hover .pp,.pp:focus-visible{opacity:1}
-.pp svg{width:16px;height:16px;fill:currentColor}
-@media (hover:none){.pp{opacity:1}}
+.clips{display:flex;justify-content:space-between;margin-top:12px;color:var(--dim)}
+.clips [role=tablist]{display:flex;gap:18px}
+.clips button{all:unset;cursor:pointer}
+.clips button:hover,.clips button[aria-selected="true"]{color:var(--fg)}
+.clips button:focus-visible{outline:2px solid var(--fg);outline-offset:3px}
 
-.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:28px;color:var(--fg)}
-.tabs button{all:unset;position:relative;cursor:pointer;padding-top:16px;display:flex;flex-direction:column;gap:2px}
-.tabs button::before{content:"";position:absolute;inset:0 0 auto;height:3px;border-radius:3px;background:var(--line)}
-.tabs i{position:absolute;inset:0 0 auto;height:3px;border-radius:3px;background:var(--fg);transform-origin:left;transition:transform .25s linear}
-.tabs b{font-weight:700;font-size:17px}
-.tabs span{font-size:15px;color:var(--dim);line-height:1.4}
-.tabs button[aria-selected="false"] b{color:var(--dim)}
-.tabs button:hover b{color:var(--fg)}
-@media (max-width:600px){.tabs span{display:none}}
+.cap{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;max-width:62ch;margin-top:18px}
+.cap h2 span{font-weight:400;color:var(--dim);margin-left:8px}
+.dim{color:var(--dim)}
 
-/* Headings */
-h2{margin:0;font-weight:700;letter-spacing:-.04em;line-height:1}
-.head{font-size:clamp(36px,4.6vw,60px);margin-bottom:clamp(28px,4vw,48px)}
-section+section{margin-top:clamp(110px,13vw,170px)}
+footer{color:var(--dim);padding-bottom:8px}
 
-/* Edition details */
-.edition{padding-top:clamp(72px,9vw,120px)}
-.ed-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px}
-.edition h2{font-size:clamp(56px,8vw,112px)}
-.ed-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);margin-top:clamp(28px,3vw,40px)}
-.ed-body .big{font-size:clamp(24px,2.5vw,32px);line-height:1.3;letter-spacing:-.015em;font-weight:500}
-.side{display:flex;flex-direction:column;gap:14px;color:var(--dim)}
-.side .facts{color:var(--fg);font-weight:500}
-@media (max-width:820px){.ed-body{grid-template-columns:1fr}}
-
-/* Other work: one wide row per project, the screen on the right. */
-#work>.head{margin-top:clamp(110px,13vw,170px)}
-.projects{display:flex;flex-direction:column}
-.project{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(28px,5vw,72px);align-items:center;padding-block:clamp(36px,5vw,64px);border-top:1px solid var(--line)}
-.project:last-child{border-bottom:1px solid var(--line)}
-.project .meta{font-size:14px;color:var(--dim);font-weight:500}
-.project h3{margin:6px 0 0;font-size:clamp(30px,3.4vw,44px);font-weight:700;letter-spacing:-.035em;line-height:1.05}
-.project .line{margin-top:12px;font-size:19px;line-height:1.45}
-.stat{display:flex;align-items:baseline;gap:14px;margin-top:24px}
-.stat b{font-size:clamp(34px,3.6vw,48px);font-weight:700;letter-spacing:-.04em;line-height:1;white-space:nowrap}
-.stat span{font-size:16px;color:var(--dim);line-height:1.35;max-width:22ch}
-.project ul{margin:22px 0 0;padding-left:18px;color:var(--dim);font-size:15px;line-height:1.5;display:flex;flex-direction:column;gap:6px}
-.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 20px;margin-top:22px;font-size:14px;color:var(--dim)}
-.foot a{color:var(--fg);font-weight:600}
-.shot{border-radius:14px;overflow:hidden;background:var(--well);border:1px solid var(--line);box-shadow:0 30px 60px -36px rgba(10,20,50,.35);aspect-ratio:16/11}
-.shot img{display:block;width:100%;height:100%;object-fit:cover;object-position:top left;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
-.project:hover .shot img{transform:scale(1.035)}
-@media (max-width:860px){.project{grid-template-columns:1fr}.shot{order:-1}}
-
-/* Experience */
-.rows{list-style:none;margin:0;padding:0}
-.rows li{display:grid;grid-template-columns:minmax(0,16rem) minmax(0,1fr) auto;gap:24px;padding:22px 0;border-top:1px solid var(--line);align-items:baseline}
-.rows li:last-child{border-bottom:1px solid var(--line)}
-.org{font-weight:700;font-size:20px;letter-spacing:-.015em}
-.role{color:var(--dim)}
-.when{font-size:14px;color:var(--dim);white-space:nowrap;font-variant-numeric:tabular-nums}
-@media (max-width:640px){.rows li{grid-template-columns:1fr auto;gap:4px 16px}.role{grid-column:1 / -1;grid-row:2}}
-
-/* Close: Edition's navy, about and contact. */
-.close{background:var(--night);color:var(--night-fg);padding-block:clamp(90px,11vw,150px) 36px}
-.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:clamp(24px,5vw,80px)}
-.about .head{margin:0}
-.prose{display:flex;flex-direction:column;gap:16px;font-size:19px;line-height:1.6;color:var(--night-dim)}
-@media (max-width:820px){.about{grid-template-columns:1fr}}
-.say{margin-top:clamp(90px,11vw,150px);font-size:clamp(64px,11vw,160px);font-weight:700;letter-spacing:-.05em;line-height:.9}
-.mail{display:flex;align-items:center;flex-wrap:wrap;gap:16px;margin-top:24px;font-size:clamp(22px,3vw,36px);font-weight:600;letter-spacing:-.02em}
-.copy{all:unset;cursor:pointer;font-size:13px;font-weight:600;letter-spacing:0;border:1.5px solid var(--night-line);border-radius:999px;padding:5px 14px;color:var(--night-dim)}
-.copy:hover{color:var(--night-fg);border-color:var(--night-fg)}
-.close .go{margin-top:28px}
-.close .btn{border-color:var(--night-line)}
-.close .btn:hover{border-color:var(--night-fg)}
-footer{margin-top:clamp(80px,9vw,120px);padding-top:24px;border-top:1px solid var(--night-line);font-size:14px;color:var(--night-dim)}
-.stage+section{margin-top:0}
-.sky-end{position:absolute;left:0;bottom:clamp(170px,24vw,330px);height:1px;width:1px}
+@media (max-width:860px){
+  .page{grid-template-columns:1fr}
+  .me{position:static;max-height:none;overflow:visible}
+}

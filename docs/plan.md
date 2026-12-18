@@ -228,3 +228,10 @@ text-heavy cards, a grey template look, and the Edition video below the fold.
 - Edition details follow in white; other work is one wide row per project, each led by one big number (`stat`).
 - Mono font and eyebrow labels are gone; sections use big headings. About and contact close on Edition's navy.
 - Not deployed yet: waiting on Rex's reaction.
+
+## Redesign v9 (2026-12-17): a personal page, not a landing page
+Rex on v8: "now this just looks like edition website. don't be so cliche landing page." So: no colour bands, device
+mockups, scroll effects, pill buttons, giant headings or stat callouts. Avoid those going forward.
+- Two columns. Left stays put: name, a few sentences, experience, "Otherwise" (personal), contact. Right scrolls the work:
+  Edition's reel, then each project's screen, each with a short caption. One 15px size for nearly all text, ink on white.
+- Not deployed yet: waiting on Rex's reaction.
