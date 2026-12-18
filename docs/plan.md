@@ -31,5 +31,4 @@ A push to the public repo's `main` (`rexchao1/rexchao1.github.io`) deploys GitHu
 
 ## Open
 
-- The resume PDF (`public/Rex_Chao.pdf`) still says Computer Science; Rex supplies the new one.
 - Rex to confirm: the off-the-clock one-liners, "Engineer on BChat", a line about StudioApp.ai.

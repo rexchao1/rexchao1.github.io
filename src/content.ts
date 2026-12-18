@@ -137,7 +137,7 @@ export const SMALL = [
     title: 'ROB',
     tag: 'LA Hacks 2026, 24 hours',
     line: 'A robot game master for a table of friends, so nobody sits out to host. It counts the table with its camera, deals secret roles on its screen to whoever leans in alone, takes votes by voice and narrates Mafia. The model writes the lines; code decides the rules, counts and winners.',
-    stack: ['Python', 'OpenCV', 'Raspberry Pi', 'MCP', 'Claude API'],
+    stack: ['Python', 'OpenCV', 'QNX', 'Raspberry Pi', 'MCP', 'Claude API'],
     link: { label: 'GitHub', href: 'https://github.com/rexchao1/ROB' },
   },
 ];
