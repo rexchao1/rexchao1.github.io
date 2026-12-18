@@ -177,7 +177,7 @@ export const NOTES = [
     when: 'December 2026',
     h: 'Hill climbing a tutor',
     p: [
-      'The hardest part of Edition was making the tutor sound human. It has to drive the interface, call its tools, pull the right context from your notes, stay conversational, and keep every answer short enough for an iPad. Fix one and another breaks.',
+      'The hardest part of Edition was making the tutor sound human. It has to drive the interface, call its tools, pull the right context from your notes, stay conversational, and keep every answer short enough for an iPad.',
       'So I read up and built a small AI lab: custom evals for each of those, and a loop that hill-climbs the prompts against them, keeping a change only when the scores go up.',
     ],
   },

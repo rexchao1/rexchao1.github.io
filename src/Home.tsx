@@ -44,6 +44,7 @@ export function Home({ go }: { go: Go }) {
           I study Mathematics of Computation at UCLA, graduating fall 2028. I am passionate about building software in
           the agentic era. I learn, develop, and ship fast.
         </p>
+        <GitHubCard />
         <div className="contact">
           <Email />
           <p className="links">
@@ -99,8 +100,6 @@ export function Home({ go }: { go: Go }) {
             </div>
           </a>
         ))}
-
-        <GitHubCard />
 
         <section className="block">
           <h3>Experience</h3>
