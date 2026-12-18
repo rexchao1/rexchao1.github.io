@@ -1,5 +1,7 @@
+import editionTutor from './assets/edition-tutor.jpg';
+import editionPractice from './assets/edition-practice.jpg';
+import tooeyAgent from './assets/tooey-agent.jpg';
 import tooeySales from './assets/tooey-sales.jpg';
-import tooeyBacktest from './assets/tooey-backtest.jpg';
 import frontdesk from './assets/frontdesk.jpg';
 import logoStudio from './assets/logo-studioapp.png';
 import logoPhoton from './assets/logo-photon.png';
@@ -8,8 +10,6 @@ import toolCodex from './assets/tool-codex.png';
 import toolClaude from './assets/tool-claude.png';
 import toolAntigravity from './assets/tool-antigravity.png';
 import toolT3 from './assets/tool-t3code.png';
-
-const media = (f: string) => `${import.meta.env.BASE_URL}media/${f}`;
 
 export const EMAIL = 'rexchao1@gmail.com';
 export const RESUME = `${import.meta.env.BASE_URL}Rex_Chao.pdf`;
@@ -67,9 +67,8 @@ export const PROJECTS: Project[] = [
       { label: 'App Store', href: 'https://apps.apple.com/app/id6832768534' },
     ],
     shots: [
-      { src: media('edition-today.mp4'), poster: media('edition-today.jpg'), video: true, alt: 'Screen recording of Edition\'s Today screen on iPad' },
-      { src: media('edition-study.mp4'), poster: media('edition-study.jpg'), video: true, alt: 'Screen recording of Edition\'s Study screen on iPad' },
-      { src: media('edition-library.mp4'), poster: media('edition-library.jpg'), video: true, alt: 'Screen recording of Edition\'s Library on iPad' },
+      { src: editionTutor, alt: 'Edition\'s tutor answering where crossing over happens, stepping through a diagram it drew beside the chat' },
+      { src: editionPractice, alt: 'An Edition practice question marked by the AI, citing the student\'s own lecture notes' },
     ],
   },
   {
@@ -77,26 +76,32 @@ export const PROJECTS: Project[] = [
     title: 'Tooey',
     role: 'Cofounder',
     when: '2026 to now',
-    line: 'Tells a restaurant how much of each dish to prep tomorrow, from its own sales.',
+    line: 'An AI agent that runs a restaurant\'s back office, with the owner signing off on anything that spends or sends.',
     sections: [
       {
-        h: 'The forecast',
+        h: 'The back office, handed over',
         p: [
-          'I benchmarked three forecasting models on a held-out year of sales. Gradient boosting won, 10% better than a same-weekday baseline.',
-          'Tooey also shows its own track record: the last 16 weeks forecast after the fact, dish by dish, against what was actually sold.',
+          'Tooey takes over purchasing and inventory, bookkeeping and costs, staffing and prep. Sales and the forecast feed all four.',
+          'Only the owner signs in, and the owner keeps every decision that spends money or sends a message. Tooey fills the supplier\'s cart; the owner places the order.',
         ],
       },
       {
-        h: 'The rest of the stack',
-        p: ['I built the backend, the server setup and the screen the kitchen reads from, down to a prep list that prints.'],
+        h: 'The forecast',
+        p: [
+          'The forecasting model from Tooey\'s first product is coming in: gradient boosting on a restaurant\'s own sales, which beat a same-weekday baseline by 10% on a held-out year. Ordering, prep and the schedule will plan from it.',
+        ],
+      },
+      {
+        h: 'Where it is',
+        p: ['The owner app is built front end first, in React on Meta\'s Astryx design system, against a made-up restaurant and simulated suppliers.'],
       },
     ],
-    stack: ['Python', 'FastAPI', 'PostgreSQL', 'LightGBM', 'React', 'TypeScript', 'Tailwind CSS', 'Square', 'Resend', 'Caddy'],
+    stack: ['React', 'TypeScript', 'Vite', 'Astryx', 'Python', 'LightGBM'],
     links: [{ label: 'Website', href: 'https://tooey-website.vercel.app' }],
     note: 'Screens show a made-up restaurant.',
     shots: [
-      { src: tooeySales, alt: 'Tooey sales overview with a month of sales, channels, what moved and busy hours' },
-      { src: tooeyBacktest, alt: 'Tooey backtest: one dish\'s week of sales against the forecast, and how often it was within two' },
+      { src: tooeyAgent, alt: 'Tooey working out a weekend order: covers forecast, items short by Saturday, and a supplier cart filled but not placed' },
+      { src: tooeySales, alt: 'Tooey sales overview for one day: net sales, covers, why it moved and what came off' },
     ],
   },
   {

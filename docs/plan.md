@@ -7,7 +7,7 @@ What is on rexchao.com now and why. History lives in git; this file holds only w
 Every claim about a project must come from that project's current source, read at the time of writing. Never from this repo's history, old screenshots, or a stale local copy.
 
 - **Edition:** the GitHub repo `rexchao1/Edition`, default branch. On Mickey's Mac mini the current checkout is `~/Projects/rexchao1-marble`; `~/Projects/Edition` and `~/Projects/Marble` there are old copies (last commit 2026-11-25) and gave the site stale copy once. Useful docs: `docs/chat.md` (the tutor), `docs/lab.md` (the AI lab), `docs/ci.md`, `docs/architecture.md`.
-- **Tooey:** `tooeyai/tooeyapp`. Screens come from its console's e2e reference images (made-up restaurants only).
+- **Tooey:** the owner app, `rexchao1/tooey-bots` (private; `~/Projects/tooey-bots`). Screens are shot from `pnpm dev` (its made-up Osteria Lucia). The forecast figures come from the older `tooeyai/tooeyapp`, whose model is moving into tooey-bots.
 - **Dental front desk:** private. Only the test-data screen and the counts Rex gave.
 - **ROB:** `rexchao1/ROB` (public).
 - **Rex's own words** (the intro paragraph, the "On my mind" notes): keep exactly as written, fixing grammar only when asked.
@@ -32,4 +32,4 @@ A push to the public repo's `main` (`rexchao1/rexchao1.github.io`) deploys GitHu
 ## Open
 
 - The resume PDF (`public/Rex_Chao.pdf`) still says Computer Science; Rex supplies the new one.
-- Rex to confirm: the off-the-clock one-liners, "Engineer on BChat", a line about StudioApp.ai, and whether Tooey's pitch is still forecasting.
+- Rex to confirm: the off-the-clock one-liners, "Engineer on BChat", a line about StudioApp.ai.
