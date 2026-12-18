@@ -182,42 +182,19 @@ export const EXPERIENCE: Job[] = [
   },
 ];
 
-/** The agents I build with, best first, and the app they all run in. */
-export const TOOLS = {
-  ranked: [
-    { name: 'Codex', icon: toolCodex, note: 'Most of my code. Long, careful changes.' },
-    { name: 'Claude Code', icon: toolClaude, note: 'Planning, reviews and UI.' },
-    { name: 'Antigravity', icon: toolAntigravity, note: 'A second opinion, and quick experiments.' },
-  ],
-  home: { name: 'T3 Code', icon: toolT3, note: 'Where they all run: every agent, terminal and machine in one window.' },
-};
+/** The agents I build with, best first, then the app they all run in. Shown as icons only. */
+export const TOOLS = [
+  { name: 'Codex', icon: toolCodex },
+  { name: 'Claude Code', icon: toolClaude },
+  { name: 'Antigravity', icon: toolAntigravity },
+  { name: 'T3 Code', icon: toolT3 },
+];
 
-/** How I build. */
+/** How I build: three lines, each one claim with its evidence. */
 export const WORKFLOW = [
-  {
-    h: 'Agents in parallel, I own the decisions',
-    p: 'I run several coding agents at once, each in its own git worktree, and spend my time on what they can\'t: scope, architecture, acceptance criteria and review. Nothing merges without passing checks and a read from me.',
-  },
-  {
-    h: 'A remote Mac mini fleet',
-    p: 'A MacBook Pro and two Mac minis on a Tailscale mesh. Long agent sessions, simulators and builds run remotely, so the laptop stays free and work keeps going when it\'s closed.',
-  },
-  {
-    h: 'Self-hosted CI on a Mac mini',
-    p: 'GitHub Actions on my own runners instead of metered macOS ones. A fast lane checks every push in about a minute warm: roughly 700 Swift and server tests, structure rules and migration checks. A full lane runs every UI test on four simulator clones in parallel, a Release build, a dependency audit and a secrets scan.',
-  },
-  {
-    h: 'Contracts between app and server',
-    p: 'One set of JSON fixtures defines the API, and both the Swift and TypeScript test suites read it, so the iPad app and the Cloudflare Worker can\'t drift apart without CI failing.',
-  },
-  {
-    h: 'Evals, not vibes',
-    p: 'Prompt changes are scored against a fixed rubric by an LLM judge before they ship, on the weakest model the product supports, with repeats to measure noise.',
-  },
-  {
-    h: 'Config as code',
-    p: 'My agent skills and global instructions are versioned in one repo and synced to every machine and every agent, so they plan, test and commit the same way everywhere.',
-  },
+  'Parallel coding agents in isolated worktrees across a MacBook and two remote Mac minis. I own the specs, architecture and review.',
+  'Self-hosted CI on a Mac mini: about 700 tests on every push in a minute, and the full UI suite across four simulators in parallel.',
+  'Typed contracts shared by the Swift app and the TypeScript server, and LLM-judged evals on every prompt change.',
 ];
 
 /** Off the clock. */

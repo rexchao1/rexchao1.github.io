@@ -67,21 +67,16 @@ img,video{display:block;width:100%;height:auto}
 .job-head em{font-style:normal;color:var(--dim)}
 .job-head time{color:var(--dim);white-space:nowrap}
 .jobs .meta{margin-top:2px;max-width:40em}
-.tools{display:grid;grid-template-columns:1fr;gap:12px}
-.ranked{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.tool{position:relative;display:flex;gap:14px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px;box-shadow:var(--shadow)}
-.tool img{width:48px;height:48px;flex:none;border-radius:12px}
-.tool h4{font-size:17px}
-.tool p{color:var(--dim);font-size:15px;line-height:1.4;margin-top:2px}
-.ranked .tool{flex-direction:column;gap:10px}
-.rank{position:absolute;top:14px;right:16px;font-size:14px;color:var(--dim);font-variant-numeric:tabular-nums}
-.home-tool{align-items:center}
-.home-tool img{width:56px;height:56px}
-@media (max-width:640px){.ranked{grid-template-columns:1fr}.ranked .tool{flex-direction:row}}
-.flow{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-@media (max-width:640px){.flow{grid-template-columns:1fr}}
-.flow li,.life li{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px 20px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:6px}
-.flow p,.life p{color:var(--dim);font-size:16px;line-height:1.45}
+.tools{list-style:none;margin:0;padding:0;display:flex;gap:14px;align-items:center}
+.tools li{width:56px;height:56px;border-radius:15px;background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow);display:grid;place-items:center;transition:transform .3s var(--ease)}
+.tools li:hover{transform:translateY(-3px)}
+.tools li:last-child{margin-left:18px;position:relative}
+.tools li:last-child::before{content:'';position:absolute;left:-17px;top:12px;bottom:12px;width:1px;background:var(--line)}
+.tools img{width:44px;height:44px;border-radius:11px}
+.flow{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;border-top:1px solid var(--line)}
+.flow li{padding:14px 0;border-bottom:1px solid var(--line);font-size:clamp(17px,1.3vw,19px);line-height:1.45;max-width:40em}
+.life li{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px 20px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:6px}
+.life p{color:var(--dim);font-size:16px;line-height:1.45}
 .life{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:12px}
 .life li{flex:1 1 200px;transition:transform .3s var(--ease)}
 .life li:nth-child(odd){transform:rotate(-.8deg)}

@@ -128,33 +128,16 @@ export function Home({ go }: { go: Go }) {
 
         <section className="block">
           <h3>How I work</h3>
-          <div className="tools">
-            <div className="tool home-tool">
-              <img src={TOOLS.home.icon} alt="" />
-              <div>
-                <h4>{TOOLS.home.name}</h4>
-                <p>{TOOLS.home.note}</p>
-              </div>
-            </div>
-            <ol className="ranked">
-              {TOOLS.ranked.map((t, i) => (
-                <li key={t.name} className="tool">
-                  <span className="rank">#{i + 1}</span>
-                  <img src={t.icon} alt="" />
-                  <div>
-                    <h4>{t.name}</h4>
-                    <p>{t.note}</p>
-                  </div>
-                </li>
-              ))}
-            </ol>
-          </div>
+          <ul className="tools" aria-label="Agents I use, best first, and T3 Code">
+            {TOOLS.map((t) => (
+              <li key={t.name} title={t.name}>
+                <img src={t.icon} alt={t.name} />
+              </li>
+            ))}
+          </ul>
           <ul className="flow">
             {WORKFLOW.map((w) => (
-              <li key={w.h}>
-                <h4>{w.h}</h4>
-                <p>{w.p}</p>
-              </li>
+              <li key={w}>{w}</li>
             ))}
           </ul>
         </section>
