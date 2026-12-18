@@ -1,7 +1,7 @@
 /**
- * The work column: Edition first as a screen recording (small text tabs switch clips, a hairline under the video
- * fills as each plays, the reel moves on when one ends, and it plays only while on screen), then the other
- * projects as a screenshot with a short caption.
+ * The work column: Edition first as a short looping screen recording (a hairline under it fills as it plays, and
+ * it plays only while on screen), its caption about the tutor rather than the screens, then the other projects
+ * as a screenshot with a short caption.
  */
 import { useEffect, useRef, useState } from 'react';
 import { EDITION, PROJECTS } from './content';
@@ -9,8 +9,6 @@ import { EDITION, PROJECTS } from './content';
 const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 function Reel() {
-  const clips = EDITION.clips;
-  const [i, setI] = useState(0);
   const [progress, setProgress] = useState(0);
   const [visible, setVisible] = useState(false);
   const [paused, setPaused] = useState(reduced);
@@ -28,47 +26,26 @@ function Reel() {
     if (!v) return;
     if (visible && !paused) v.play().catch(() => setPaused(true));
     else v.pause();
-  }, [visible, paused, i]);
+  }, [visible, paused]);
 
-  const clip = clips[i];
   return (
     <div ref={box}>
       <div className="media video">
         <video
           ref={video}
-          key={clip.id}
-          src={clip.video}
-          poster={clip.poster}
+          src={EDITION.video}
+          poster={EDITION.poster}
           muted
+          loop
           playsInline
           preload="metadata"
-          aria-label={`Screen recording of Edition: ${clip.caption}`}
+          aria-label="Screen recording of Edition on iPad"
           onTimeUpdate={(e) => setProgress(e.currentTarget.currentTime / (e.currentTarget.duration || 1))}
-          onEnded={() => {
-            setProgress(0);
-            setI((n) => (n + 1) % clips.length);
-          }}
         />
         <i className="bar-progress" style={{ transform: `scaleX(${progress})` }} />
       </div>
       <div className="clips">
-        <div role="tablist" aria-label="Edition screens">
-          {clips.map((c, k) => (
-            <button
-              key={c.id}
-              type="button"
-              role="tab"
-              aria-selected={k === i}
-              onClick={() => {
-                setProgress(0);
-                setI(k);
-                setPaused(false);
-              }}
-            >
-              {c.label}
-            </button>
-          ))}
-        </div>
+        <span />
         <button type="button" className="pause" onClick={() => setPaused(!paused)}>
           {paused ? 'Play' : 'Pause'}
         </button>
@@ -84,7 +61,7 @@ export function Work() {
         <Reel />
         <div className="cap">
           <h2>
-            {EDITION.title} <span>Founder, 2026 to now</span>
+            {EDITION.title} <span>Founder, now building</span>
           </h2>
           <p>{EDITION.line}</p>
           {EDITION.about.map((p) => (

@@ -30,8 +30,7 @@ export function Page() {
       <aside className="me">
         <h1>Rex Chao</h1>
         <p>
-          I study Mathematics of Computation at UCLA and build <a href="#edition">Edition</a>, an iPad app for college
-          students. I like making software for people I can actually talk to: students in my classes, a restaurant down
+          I study Mathematics of Computation at UCLA, graduating fall 2028. I like making software for people I can actually talk to: students in my classes, a restaurant down
           the street, the dental office that answers my calls.
         </p>
 

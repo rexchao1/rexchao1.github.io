@@ -38,9 +38,8 @@ h1,h2,h3{margin:0;font-size:inherit;font-weight:600}
 .bar-progress{position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--fg);opacity:.55;transform-origin:left;transition:transform .25s linear}
 
 .clips{display:flex;justify-content:space-between;margin-top:12px;color:var(--dim)}
-.clips [role=tablist]{display:flex;gap:18px}
 .clips button{all:unset;cursor:pointer}
-.clips button:hover,.clips button[aria-selected="true"]{color:var(--fg)}
+.clips button:hover{color:var(--fg)}
 .clips button:focus-visible{outline:2px solid var(--fg);outline-offset:3px}
 
 .cap{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;max-width:62ch;margin-top:18px}

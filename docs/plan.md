@@ -235,3 +235,5 @@ mockups, scroll effects, pill buttons, giant headings or stat callouts. Avoid th
 - Two columns. Left stays put: name, a few sentences, experience, "Otherwise" (personal), contact. Right scrolls the work:
   Edition's reel, then each project's screen, each with a short caption. One 15px size for nearly all text, ink on white.
 - Not deployed yet: waiting on Rex's reaction.
+
+v9 follow-up (2026-12-17, from Rex): graduating fall 2028. Edition's copy is about the AI tutor (one call a turn, context picked on the iPad, prompt evals), not its screens; one looping clip, no Today/Library/Study tabs. The intro paragraph doesn't mention Edition, since its own entry says now building.

@@ -9,27 +9,22 @@ export const RESUME = `${import.meta.env.BASE_URL}Rex_Chao.pdf`;
 export const LINKEDIN = 'https://www.linkedin.com/in/rexchao1/';
 export const GITHUB = 'https://github.com/rexchao1';
 
-/** One clip of the Edition reel: a screen recording of the iPad app, with its first frame as the poster. */
-export type Clip = { id: string; label: string; caption: string; video: string; poster: string };
-
 export const EDITION = {
   title: 'Edition',
   role: 'Founder. I design and build it.',
-  line: 'An iPad app for college. It knows your classes, keeps every assignment in one list, and turns your own notes into a study plan.',
+  line: 'An iPad app for college with an AI tutor that reads your own notes, handwriting included.',
   about: [
-    'A student\'s semester is spread across a notes app, Canvas, Gradescope, a planner and Quizlet, and none of them know about each other. Edition is one place for all of it.',
-    'One Canvas sign-in sets up every course from its syllabus. Every assignment from Canvas and Gradescope lands in one list with its due date and grade. Handwritten notes stay searchable, and Study works from the student\'s own pages: a tutor beside the note, practice questions, flashcards and practice tests.',
+    'The hard part is the tutor. Getting a model to answer is easy. Getting it to give a hint instead of the answer, find the first wrong line in handwritten working, teach one small step at a time, and say "your notes don\'t cover that" instead of making something up is most of the work.',
+    'There\'s no agent framework. Each turn is one model call, and the iPad decides what goes with it: the lassoed ink as a picture with a few lines around it, the slide beside the note, or a search over the student\'s pages. Never a fixed packet. Models quietly fix a student\'s math when they transcribe it, so working goes as a picture.',
+    'Every prompt change is scored before it ships. 24 synthetic cases run twice on the cheapest model the app supports, and a separate model grades each answer on correctness, staying in mode, citations and grounding.',
   ],
   stack: ['Swift', 'SwiftUI', 'PencilKit', 'SQLite', 'TypeScript', 'Claude API'],
   links: [
     { label: 'editionnotes.com', href: 'https://editionnotes.com' },
     { label: 'App Store', href: 'https://apps.apple.com/app/id6832768534' },
   ],
-  clips: [
-    { id: 'today', label: 'Today', caption: 'What to study next, from your own classes.', video: media('edition-today.mp4'), poster: media('edition-today.jpg') },
-    { id: 'library', label: 'Library', caption: 'Every course set up from its syllabus.', video: media('edition-library.mp4'), poster: media('edition-library.jpg') },
-    { id: 'study', label: 'Study', caption: 'Practice and flashcards from your notes.', video: media('edition-study.mp4'), poster: media('edition-study.jpg') },
-  ] as Clip[],
+  video: media('edition-today.mp4'),
+  poster: media('edition-today.jpg'),
 };
 
 export type Project = {
