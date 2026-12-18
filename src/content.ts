@@ -178,8 +178,8 @@ export const NOTES = [
     h: 'Hill climbing a tutor',
     p: [
       'The hardest part of Edition was designing the AI harness. The challenge was that it needs to be effective with its tools, have an effective context engine behind the student and their courses, all while being a better teacher and more conversational than any other AI study tool out there.',
-      'And this was the first AI harness I designed from scratch. It took a lot of research and iteration to build a good foundation. Then from there, I tried a hillclimb. A hillclimb is where you setup an effective evaluation system for a behavior and then run an iteration loop with an agent where it tries to take little steps to climb up the evaluation score and end up with an optimized result.',
-      'The loop is the easy part. Evaluating how good a tutor is, how well it uses its tools, if it uses its tools in the right times, how it responds to edge cases, that is where my custom AI lab shined.',
+      'And this was the first AI harness I designed from scratch. It took a lot of research and iteration to build a good foundation. Then from there, I tried a hillclimb. A hillclimb is where you set up an effective evaluation system for a behavior and then run an iteration loop with an agent where it tries to take little steps to climb up the evaluation score and end up with an optimized result.',
+      'The loop is the easy part. Evaluating how good a tutor is, how well it uses its tools, if it uses its tools at the right times, how it responds to edge cases, that is where my custom AI lab shined.',
     ],
   },
 ];
